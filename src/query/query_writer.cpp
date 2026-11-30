@@ -68,7 +68,10 @@ std::string QueryWriter::WriteConstant(const QueryWriter::Config &config, const 
 			return "'nan'::DOUBLE PRECISION";
 		}
 		if (std::isinf(dval)) {
-			return "'inf'::DOUBLE PRECISION";
+			return dval < 0 ? "'-inf'::DOUBLE PRECISION" : "'inf'::DOUBLE PRECISION";
+		}
+		if (dval == 0 && std::signbit(dval)) {
+			return "'-0'::DOUBLE PRECISION";
 		}
 		// pass through
 	}
