@@ -11,6 +11,8 @@
 #include "dbconnector/query/query_writer.hpp"
 #include "dbconnector/table_scan/filter_pushdown.hpp"
 
+#include <limits>
+
 static const std::string group_name = "[query]";
 
 using namespace dbconnector::query;
@@ -126,4 +128,18 @@ TEST_CASE("Test query writer TIMESTAMPTZ constants", group_name) {
 	REQUIRE(WriteTimestampTZ(duckdb::timestamp_t::ninfinity()) == "'-infinity'");
 	auto config = QueryWriter::CreateConfig('\'', QuoteEscapeStyle::DOUBLE_QUOTE);
 	REQUIRE(QueryWriter::WriteConstant(config, duckdb::Value(duckdb::LogicalType::TIMESTAMP_TZ)) == "NULL::VARCHAR");
+}
+
+static std::string WriteDouble(double value) {
+	auto config = QueryWriter::CreateConfig('\'', QuoteEscapeStyle::DOUBLE_QUOTE);
+	return QueryWriter::WriteConstant(config, duckdb::Value::DOUBLE(value));
+}
+
+TEST_CASE("Test query writer DOUBLE constants", group_name) {
+	REQUIRE(WriteDouble(std::numeric_limits<double>::infinity()) == "'inf'::DOUBLE PRECISION");
+	REQUIRE(WriteDouble(-std::numeric_limits<double>::infinity()) == "'-inf'::DOUBLE PRECISION");
+	REQUIRE(WriteDouble(std::numeric_limits<double>::quiet_NaN()) == "'nan'::DOUBLE PRECISION");
+	REQUIRE(WriteDouble(-0.0) == "'-0'::DOUBLE PRECISION");
+	REQUIRE(WriteDouble(0.0) == "0.0");
+	REQUIRE(WriteDouble(1.5) == "1.5");
 }
