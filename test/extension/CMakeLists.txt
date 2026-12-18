@@ -21,9 +21,6 @@ add_executable(${PROJECT_NAME}
     ../../src/attached/attached_table.cpp
     ../../src/functions/configure_pool.cpp
     ../../src/functions/configure_pool.cpp
-    ../../src/optimizer/aggregate_optimizer.cpp
-    ../../src/optimizer/optimizer_util.cpp
-    ../../src/optimizer/order_by_and_limit_optimizer.cpp
     ../../src/query/query_writer.cpp
     ../../src/table_scan/filter_pushdown.cpp
     ../../src/table_scan/filter_util.cpp
